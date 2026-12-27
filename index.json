@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "leanVM KECCAK head columns exact frontier: 18 duplicate-free names, F/part slots 52/53/54, lanes at 18 (formal)",
       "targets": "LeanVM.Protocol.Verifier.keccakHead Min.min LeanVM.Protocol.Verifier.columnIndexByName LeanVM.Protocol.Verifier.flagSlot LeanVM.Protocol.Verifier.partBSlot LeanVM.Protocol.Verifier.partASlot LeanVM.Protocol.Verifier.keccakIn",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5800-b8d23a22c56d-7739b679c125.json",
       "run": "https://github.com/MuncleUscles/verified-ethereum/actions/runs/52052166103",
-      "updatedAt": "2026-12-27T04:37:45.478Z",
+      "updatedAt": "2026-12-27T04:37:52.052Z",
       "commentId": 8106148215,
       "githubAuthorId": 283515511,
       "prCreatedAt": "2026-12-26T23:18:11Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T04:37:52.052Z"
     },
     {
       "id": "pr-5799-3264f8583b4f-08160a1e611e",
