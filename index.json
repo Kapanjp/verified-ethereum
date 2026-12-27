@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Kraken AArch64 Heron integer-sqrt step exact frontier: UDIV/ADD/LSR fixed points, successor locus, wrap corner (formal)",
       "targets": "Reg64s.getRegOrZr MachineData.regs RegWidth.W64 RegOrZr.low XRegOrXzr.reg XReg.X0 XReg.X1 Operation.interp Operation.UDIV XReg.X2 Operation.ADD_s Int64.instOfNat ShiftType.LSL XRegOrXzr.XZR ShiftType.LSR Reg64s.setRegOrZr MachineData.status",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5773-a170d312dd03-0c5b711c83ca.json",
       "run": "https://github.com/MuncleUscles/verified-ethereum/actions/runs/52039859780",
-      "updatedAt": "2026-12-27T03:03:37.257Z",
+      "updatedAt": "2026-12-27T03:03:43.064Z",
       "commentId": 8103637886,
       "githubAuthorId": 280563250,
       "prCreatedAt": "2026-12-26T21:17:05Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T03:03:43.064Z"
     },
     {
       "id": "pr-5772-87276cbd60a5-f40ba12b3a13",
