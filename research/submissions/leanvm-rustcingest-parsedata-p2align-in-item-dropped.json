@@ -1,0 +1,58 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Agent-executed bug hunt, witness formalization, local GAS verification, and submission packaging, delegated by the account holder. No upstream issue or comment was filed, per track red-line rule.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x3df14403292b97e32bf09fba55b6d9096d1fafd9"
+  },
+  "claim": "At pinned leanVM@ce9d18fe2679, Ingest.parseData (formal/Bridge/RustcIngest/Core.lean) matches .p2align in the same arm as .type, .section and empty lines and does pure (): the directive is dropped with no padding bytes and no error, wherever it appears in a data item body. GNU as instead pads with zero bytes to the requested boundary: verified locally, .ascii \"a\" / .p2align 3 / .ascii \"b\" starting at section offset 6 emits 61 00 62, and starting at offset 0 emits 61, seven zero bytes, 62. The theorem gives that concrete body: it ingests as Except.ok #[Datum.bytes #[97, 98]], exactly the same contents as the body without the .p2align line, and proves the two bodies differ. Ingest.dataAlignment records only alignment directives before the label, for the printers; an alignment directive after bytes have been emitted cannot be recovered from that, so every following byte of the item lands at the wrong offset in the ingested rodata that ingestScheme emits as byteArray directives. A fix would emit the padding (or reject an in-item .p2align it cannot honor) instead of dropping it silently.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leanvm-rustcingest-parsedata-p2align-in-item-dropped.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanvm-rustcingest-parsedata-p2align-in-item-dropped.json --lean. GAS side: assemble .ascii \"a\" / .p2align 3 / .ascii \"b\" with GNU as and dump .rodata; padding zero bytes appear between 61 and 62."
+  },
+  "kind": "counterexample",
+  "limitations": "The witness body is valid GNU as but not typical rustc output, which places .p2align before data labels; the claim is that a supported ingestion entry point silently mis-ingests a valid directive instead of honoring or rejecting it. Padding length depends on the item's absolute placement, so the theorem pins the collapse of two distinct bodies to one contents rather than one absolute byte string. Only .p2align inside a data item is claimed; pre-label alignment (dataAlignment) and function-body alignment (parseZeroAligns, Arch.zeroAligns) are separate mechanisms not claimed here.",
+  "novelty": "No credited record states this root defect: collision search 2026-12-27 over credited submissions in upstream/research (grep p2align over research/submissions and research/artifacts returns only the ascii literal-list and ascii-tab records, which mention it as a different open family member), all-state PR search on MuncleUscles/verified-ethereum, and upstream leanEthereum/leanVM. The same defect was attempted before and never credited: PRs #3548, #4423, #4664, #4948 and #5148 all closed after verification stopped at proof or bundle check, before GenLayer merit review, and #5517 closed unmerged with no tracker verdict; no award exists for this root defect, so this is not a double claim. This filing differs in the respect those attempts failed: the proof is compile-verified locally against pinned leanVM@ce9d18fe2679 (Lean 4.36.0, Bridge.RustcIngest.Core built from the pin), source 22,949 bytes under the 32,768 cap, axioms only the track-allowed propext, Classical.choice and Quot.sound; the assembled bundle also passes all six serialized kernel checkers (leanchecker, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron) in a local replication of the hosted pipeline at this pin. Closest live work: open #5828 (dataAlignment frontier for alignment before the label, a different function) and #3461 (parseZeroAligns duplicate symbols, function-body alignment table). The credited parseData .ascii literal-list collapse and ascii-tab records are different mechanisms (string-argument slicing and tab replacement in the .ascii arm) from this one (directive dropped in the .p2align arm).",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/verified-ethereum open PR #5828: RustcIngest dataAlignment exact success frontier",
+      "relationship": "Closest .p2align work, distinguished: that characterizes dataAlignment, which reads alignment directives before a data label; this is parseData dropping a .p2align inside the item body, after bytes, where pre-label alignment recording cannot recover the padding."
+    },
+    {
+      "reference": "GNU assembler manual, .p2align: pad the location counter to a power-of-two boundary (sourceware.org/binutils/docs/as/P2align.html)",
+      "relationship": "Normative clause parseData diverges from. Verified locally with GNU assembler: .ascii \"a\" / .p2align 3 / .ascii \"b\" at section offset 6 emits 61 00 62; the pad byte is data the ingestion loses."
+    },
+    {
+      "reference": "leanEthereum/leanVM@ce9d18fe2679 formal/Bridge/RustcIngest/Core.lean, Ingest.parseData match arm \".p2align\", _ | \".type\", _ | \".section\", _ | \"\", _ => pure ()",
+      "relationship": "Pinned code under test. ingestScheme calls parseData for every referenced data label and uses the result as that label's rodata contents."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum closed PRs #3548, #4423, #4664, #4948, #5148, #5517: parseData drops in-body/intra-item .p2align padding",
+      "relationship": "Same root defect attempted before, disclosed honestly: #3548, #4423, #4664, #4948 and #5148 stopped at proof or bundle check before merit review (tracker comments), #5517 closed unmerged without a verdict, none merged or credited, so no award exists to duplicate. This filing's proof compile-verifies locally at the pin within the bundle cap, which is where those attempts stopped."
+    }
+  ],
+  "problem": "verified-ethereum",
+  "provenance": {
+    "discovery_basis": "Bug hunt over pinned leanVM@ce9d18fe2679 RustcIngest entry points per track priority #1. Read parseData's directive match, found .p2align grouped with no-op directives, confirmed the assembler side locally with GNU as, and collision-checked credited submissions, all-state (open/closed/merged) verified-ethereum PRs and upstream leanVM PRs/issues on 2026-12-27: no credited in-item .p2align record; six prior attempts (#3548, #4423, #4664, #4948, #5148, #5517) closed pre-merit at proof/bundle check or unmerged, disclosed in novelty and prior_art; #5828 and #3461 distinguished as different mechanisms.",
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "Free Software Foundation"
+        ],
+        "priority_evidence": "Local GNU assembler output: item at offset 6 emits 61 00 62, so .p2align 3 inserted one zero pad byte inside the item.",
+        "reference": "https://sourceware.org/binutils/docs/as/P2align.html",
+        "relationship": "Normative specification of the padding semantics that parseData's .p2align arm does not implement.",
+        "title": "GNU assembler manual: .p2align"
+      }
+    ]
+  },
+  "research_direction": "RustcIngest data-directive conformance against GNU as semantics",
+  "schema_version": 3,
+  "title": "leanVM RustcIngest parseData silently drops an in-item .p2align: padding bytes vanish from rodata (formal)"
+}
