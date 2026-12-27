@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "leanVM cubic E power map exact fiber frontier: gcd(d,2^192-1) preimages, permutation iff, cubing 3-to-1 (formal)",
       "targets": "LeanVM.Parameters.E NPow.toPow Monoid.toNPow Semiring.toMonoid CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield LeanVM.Parameters.instFieldE LeanVM.Parameters.instZeroE LeanVM.Parameters.instPowENat Function.Bijective",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5781-52ff823d605b-4fe8bfba8712.json",
       "run": "https://github.com/MuncleUscles/verified-ethereum/actions/runs/52039859780",
-      "updatedAt": "2026-12-27T03:20:10.871Z",
+      "updatedAt": "2026-12-27T03:20:16.508Z",
       "commentId": 8104269136,
       "githubAuthorId": 280397816,
       "prCreatedAt": "2026-12-26T21:57:26Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T03:20:16.508Z"
     },
     {
       "id": "pr-5774-360d0b7e0d28-9fd8ebef9002",
