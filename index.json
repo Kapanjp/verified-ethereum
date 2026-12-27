@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "leanVM guest honestPushes leaf/batch defer dichotomy: leaf_defer iff no children, bc_star_hint and exact bc_sumcheck_msgs iff children (formal)",
       "targets": "LeanVM.Parameters.K LeanVM.Protocol.Digest256 LeanVM.Node.NodeStatement LeanVM.Node.NodeWitness LeanVM.Parameters.E LeanVM.Guest.Prover.Entry LeanVM.Guest.Prover.honestPushes LeanVM.Protocol.Verifier.BytecodeClaim.bytecodeValue",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5827-96ad10719e9f-84ed2accd9b2.json",
       "run": "https://github.com/MuncleUscles/verified-ethereum/actions/runs/52052166103",
-      "updatedAt": "2026-12-27T06:09:22.122Z",
+      "updatedAt": "2026-12-27T06:09:28.191Z",
       "commentId": 8108427397,
       "githubAuthorId": 280343310,
       "prCreatedAt": "2026-12-27T01:16:44Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T06:09:28.191Z"
     },
     {
       "id": "pr-5826-3dfafb0b14d9-c693d696092c",
