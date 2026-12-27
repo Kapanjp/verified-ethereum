@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "leanSPHINCS layer byte counts exact split: 804 + 20 per path node, 804..1204, past-third floor (formal)",
       "targets": "Sphincs.layerBytes Sphincs.layerHeights",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5791-5815a5226784-83fd0141b9ad.json",
       "run": "https://github.com/MuncleUscles/verified-ethereum/actions/runs/52039859780",
-      "updatedAt": "2026-12-27T03:42:44.294Z",
+      "updatedAt": "2026-12-27T03:42:50.328Z",
       "commentId": 8104950660,
       "githubAuthorId": 283515511,
       "prCreatedAt": "2026-12-26T22:30:35Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T03:42:50.328Z"
     },
     {
       "id": "pr-5786-b4691bc8356f-e2a43cfeea8a",
