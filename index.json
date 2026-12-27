@@ -15,7 +15,7 @@
       "title": "leanVM execute: maintained adjacency and exact delayed-write traversal across interleaved links and writes",
       "targets": "LeanVM.Prover.Exec.Mem LeanVM.Prover.Exec.Mem.ensure LeanVM.Parameters.E LeanVM.Prover.Exec.Fault LeanVM.Prover.Exec.Mem.put LeanVM.Prover.Exec.Mem.get LeanVM.Prover.Exec.Mem.link LeanVM.Prover.Exec.Mem.links LeanVM.Prover.Exec.Mem.members",
       "status": "credited",
-      "points": "260",
+      "points": "283",
       "walletTotalPoints": {
         "impact_points": "0",
         "initial_points": "6060",
@@ -36,15 +36,15 @@
       "awardBudget": "325",
       "initialPaid": "260",
       "impactReserve": "65",
-      "reserveReturned": "0",
-      "reserveSettled": false,
+      "reserveReturned": "23",
+      "reserveSettled": true,
       "impact": {
         "downstream": "pr-5806-ea126aaa98dc-2c2905a2d3f4",
-        "status": "provisional",
+        "status": "settled",
         "budget": 65,
         "band_points": 21,
-        "paid_points": "0",
-        "returned_points": "0",
+        "paid_points": "42",
+        "returned_points": "23",
         "allocations": [
           {
             "band": 2,
@@ -61,7 +61,7 @@
       ],
       "report": "reports/pr-5806-ea126aaa98dc-2c2905a2d3f4.json",
       "run": "https://github.com/MuncleUscles/verified-ethereum/actions/runs/52052166103",
-      "updatedAt": "2026-12-27T05:45:55.428Z",
+      "updatedAt": "2026-12-27T05:46:03.087Z",
       "commentId": 8106605801,
       "githubAuthorId": 208794750,
       "prCreatedAt": "2026-12-26T23:41:47Z",
