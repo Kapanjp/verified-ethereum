@@ -21,13 +21,30 @@
       "impactReserve": "65",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-5806-ea126aaa98dc-2c2905a2d3f4",
+        "status": "provisional",
+        "budget": 65,
+        "band_points": 21,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-4011-be2871d1ecd7-5677d77dc530",
+            "points": "42",
+            "reason_excerpt": "Substantive reuse beyond routine infrastructure: the verified proof applies the earlier conditional LIFO simulation at actual mixed-update checkpoints, obtaining traversal termination, duplicate-free visitation and exact incidence cost. The eligible record states: \"The loop drains within cells.size pops and processes each reachable cell exactly once.\" It also supplies the twice-historical-edge scan count and conditional agreement with Mem.put. The downstream result establishes the missing class-closure and reachability conditions across interleaved links and writes, making these earlier conclu",
+            "reason_hash": "5c6e5d021f0228ddaa6b0b8ac71dae161dca63f5c2a97b7fe1608d2cf7d1a5ac"
+          }
+        ],
+        "reason": "Award two bands, paying 42 points from the existing 65-point reserve; the remaining 23 points return to the downstream contributor. The upfront payout and fixed total budget remain unchanged. The evidence supports meaningful reuse of one coherent earlier artifact, without artificial splitting, duplicate awards or circular attribution. Credit is for the demonstrated formal reuse, not discovery of standard graph-traversal mathematics. Band3 is not justified by the demonstrated scope, and the unused band is not allocated merely to exhaust the reserve."
+      },
       "dependencies": [
         "pr-4011-be2871d1ecd7-5677d77dc530"
       ],
       "report": "reports/pr-5806-ea126aaa98dc-2c2905a2d3f4.json",
       "run": "https://github.com/MuncleUscles/verified-ethereum/actions/runs/52052166103",
-      "updatedAt": "2026-12-27T05:40:05.408Z",
+      "updatedAt": "2026-12-27T05:40:11.105Z",
       "commentId": 8106605801,
       "githubAuthorId": 208794750,
       "prCreatedAt": "2026-12-26T23:41:47Z",
