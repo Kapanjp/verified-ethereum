@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "leanVM RustcIngest ingestScheme rejects a function pointer data word: .quad helper names a defined function, not data (formal)",
       "targets": "Ingest.entryOf Ingest.shortName Ingest.isPanic Ingest.dataItems Ingest.Datum Ingest.parseData Ingest.Datum.word lambda quad xmss_verify Lfunc_begin0 lea Ltable rip rax Lfunc_end0 helper Lfunc_begin1 ret Lfunc_end1 size xmss XmssVerify Name",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5767-9ce71c4fb7d6-55d8b930ffb7.json",
       "run": "https://github.com/MuncleUscles/verified-ethereum/actions/runs/52039859780",
-      "updatedAt": "2026-12-27T02:38:29.234Z",
+      "updatedAt": "2026-12-27T02:38:36.312Z",
       "commentId": 8102795888,
       "githubAuthorId": 56746534,
       "prCreatedAt": "2026-12-26T20:40:57Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T02:38:36.312Z"
     },
     {
       "id": "pr-5479-5ffa8fc76f85-0bdc82ca1d3f",
