@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "leanSPHINCS over-permutation verifier exact frontier: length gate, WOTS+C digit-sum gate and three-layer acceptance iff",
       "targets": "LeanVM.Semantics.KeccakState HashSig.HashInput HashSig.valueBytes Sphincs.signatureByteCount Sphincs.OverPermutation.verifyBytes Sphincs.OverPermutation.digits Sphincs.targetSum Sphincs.OverPermutation.wotsPublicKeyFromSignature",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5796-f397d75bc911-ae70b2d043f9.json",
       "run": "https://github.com/MuncleUscles/verified-ethereum/actions/runs/52040014526",
-      "updatedAt": "2026-12-27T04:10:32.939Z",
+      "updatedAt": "2026-12-27T04:10:39.535Z",
       "commentId": 8105403769,
       "githubAuthorId": 280230258,
       "prCreatedAt": "2026-12-26T22:49:25Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T04:10:39.535Z"
     },
     {
       "id": "pr-5794-4ce52f71f2c8-2160b91ebf84",
