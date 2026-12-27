@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Elf X64 symbolic executor multiplication coverage is exact: mul iff width is not W8, imul at every width, imul1/mulx never (formal)",
       "targets": "NativeRustcX64.Sym.SState NativeRustcX64.Sym.Exit NativeRustcX64.Sym.stepOp Operation.imul1 Operation.mulx Width.W8 Operation.mul RegOrMem.reg Reg.low Reg64.rbx Operation.imul Operand.reg Reg64.rcx Reg64.rax Operand.imm ConstExpr.int64",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5763-26b57e91db29-53d718d419f3.json",
       "run": "https://github.com/MuncleUscles/verified-ethereum/actions/runs/52037669824",
-      "updatedAt": "2026-12-27T02:18:16.017Z",
+      "updatedAt": "2026-12-27T02:18:23.744Z",
       "commentId": 8102362059,
       "githubAuthorId": 145528837,
       "prCreatedAt": "2026-12-26T20:17:07Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T02:18:23.744Z"
     },
     {
       "id": "pr-5479-5ffa8fc76f85-0bdc82ca1d3f",
