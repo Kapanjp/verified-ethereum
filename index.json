@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "leanVM knowledge-soundness break frontier: every extractor breaks iff acceptance does not imply a valid execution (formal)",
       "targets": "LeanVM.ExperimentOutcome LeanVM.StraightLineExtractor LeanVM.BreaksKnowledgeSoundness LeanVM.ExperimentOutcome.accepted LeanVM.Semantics.Execution LeanVM.ExperimentOutcome.program LeanVM.Semantics.ValidExecution",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5803-0f9c92f9739f-4be600a7e329.json",
       "run": "https://github.com/MuncleUscles/verified-ethereum/actions/runs/52052166103",
-      "updatedAt": "2026-12-27T05:12:55.781Z",
+      "updatedAt": "2026-12-27T05:13:01.839Z",
       "commentId": 8106499023,
       "githubAuthorId": 282214097,
       "prCreatedAt": "2026-12-26T23:34:26Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T05:13:01.839Z"
     },
     {
       "id": "pr-5801-b8c9b3deea13-654e42640a9d",
