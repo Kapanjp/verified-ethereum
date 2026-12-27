@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "leanVM bus accumulateSide side-total exact decomposition: tree, framework dot, ones-padding, per-block padding charges (formal)",
       "targets": "LeanVM.Protocol.Verifier.Form LeanVM.Protocol.Verifier.BusBlock LeanVM.Protocol.Verifier.BusLayout LeanVM.Parameters.E LeanVM.Protocol.Verifier.accumulateSide LeanVM.Parameters.instAddE LeanVM.Protocol.Verifier.dot",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5786-b4691bc8356f-e2a43cfeea8a.json",
       "run": "https://github.com/MuncleUscles/verified-ethereum/actions/runs/52039859780",
-      "updatedAt": "2026-12-27T03:40:48.494Z",
+      "updatedAt": "2026-12-27T03:40:53.876Z",
       "commentId": 8104553550,
       "githubAuthorId": 282216953,
       "prCreatedAt": "2026-12-26T22:12:19Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T03:40:53.876Z"
     },
     {
       "id": "pr-5784-b7658a1d35c0-dd80d92cba72",
