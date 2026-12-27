@@ -1,6 +1,74 @@
 {
   "entries": [
     {
+      "id": "pr-5806-ea126aaa98dc-2c2905a2d3f4",
+      "contract": "0x10092E065eA4cdbc29Be45Fc832E987b12192899",
+      "chainId": 61999,
+      "repository": "MuncleUscles/verified-ethereum",
+      "pr": 5806,
+      "head": "ea126aaa98dcf5136528d7b04532483b8caedb56",
+      "wallet": "0x51106dc53F1BDcCAc07aFcC62dc6092dcc096Be0",
+      "policy": "89c69349ce0e182352280be2e298f3e9c35563835f022cdeaf85953652556055",
+      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "leanVM execute: maintained adjacency and exact delayed-write traversal across interleaved links and writes",
+      "targets": "LeanVM.Prover.Exec.Mem LeanVM.Prover.Exec.Mem.ensure LeanVM.Parameters.E LeanVM.Prover.Exec.Fault LeanVM.Prover.Exec.Mem.put LeanVM.Prover.Exec.Mem.get LeanVM.Prover.Exec.Mem.link LeanVM.Prover.Exec.Mem.links LeanVM.Prover.Exec.Mem.members",
+      "status": "credited",
+      "points": "260",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "6060",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "6060",
+        "problem": "verified-ethereum",
+        "returned_points": "1160",
+        "total_award_budgets": "469925",
+        "total_awarded": "468240",
+        "total_impact_points": "9375",
+        "total_initial_points": "458865",
+        "total_note_points": "11700",
+        "total_reserved_points": "1685",
+        "total_returned_points": "83865",
+        "transferable": false
+      },
+      "awardBudget": "325",
+      "initialPaid": "260",
+      "impactReserve": "65",
+      "reserveReturned": "0",
+      "reserveSettled": false,
+      "impact": {
+        "downstream": "pr-5806-ea126aaa98dc-2c2905a2d3f4",
+        "status": "provisional",
+        "budget": 65,
+        "band_points": 21,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-4011-be2871d1ecd7-5677d77dc530",
+            "points": "42",
+            "reason_excerpt": "Substantive reuse beyond routine infrastructure: the verified proof applies the earlier conditional LIFO simulation at actual mixed-update checkpoints, obtaining traversal termination, duplicate-free visitation and exact incidence cost. The eligible record states: \"The loop drains within cells.size pops and processes each reachable cell exactly once.\" It also supplies the twice-historical-edge scan count and conditional agreement with Mem.put. The downstream result establishes the missing class-closure and reachability conditions across interleaved links and writes, making these earlier conclu",
+            "reason_hash": "5c6e5d021f0228ddaa6b0b8ac71dae161dca63f5c2a97b7fe1608d2cf7d1a5ac"
+          }
+        ],
+        "reason": "Award two bands, paying 42 points from the existing 65-point reserve; the remaining 23 points return to the downstream contributor. The upfront payout and fixed total budget remain unchanged. The evidence supports meaningful reuse of one coherent earlier artifact, without artificial splitting, duplicate awards or circular attribution. Credit is for the demonstrated formal reuse, not discovery of standard graph-traversal mathematics. Band3 is not justified by the demonstrated scope, and the unused band is not allocated merely to exhaust the reserve."
+      },
+      "dependencies": [
+        "pr-4011-be2871d1ecd7-5677d77dc530"
+      ],
+      "report": "reports/pr-5806-ea126aaa98dc-2c2905a2d3f4.json",
+      "run": "https://github.com/MuncleUscles/verified-ethereum/actions/runs/52052166103",
+      "updatedAt": "2026-12-27T05:44:39.586Z",
+      "commentId": 8106605801,
+      "githubAuthorId": 208794750,
+      "prCreatedAt": "2026-12-26T23:41:47Z",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T05:38:32.410Z"
+    },
+    {
       "id": "pr-5812-fcebaa77ed5b-41d2a42fd4ae",
       "contract": "0x10092E065eA4cdbc29Be45Fc832E987b12192899",
       "chainId": 61999,
@@ -129,74 +197,6 @@
       "githubAuthorId": 280398212,
       "prCreatedAt": "2026-12-27T00:21:39Z",
       "needsResume": true
-    },
-    {
-      "id": "pr-5806-ea126aaa98dc-2c2905a2d3f4",
-      "contract": "0x10092E065eA4cdbc29Be45Fc832E987b12192899",
-      "chainId": 61999,
-      "repository": "MuncleUscles/verified-ethereum",
-      "pr": 5806,
-      "head": "ea126aaa98dcf5136528d7b04532483b8caedb56",
-      "wallet": "0x51106dc53F1BDcCAc07aFcC62dc6092dcc096Be0",
-      "policy": "89c69349ce0e182352280be2e298f3e9c35563835f022cdeaf85953652556055",
-      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "leanVM execute: maintained adjacency and exact delayed-write traversal across interleaved links and writes",
-      "targets": "LeanVM.Prover.Exec.Mem LeanVM.Prover.Exec.Mem.ensure LeanVM.Parameters.E LeanVM.Prover.Exec.Fault LeanVM.Prover.Exec.Mem.put LeanVM.Prover.Exec.Mem.get LeanVM.Prover.Exec.Mem.link LeanVM.Prover.Exec.Mem.links LeanVM.Prover.Exec.Mem.members",
-      "status": "credited",
-      "points": "260",
-      "walletTotalPoints": {
-        "impact_points": "0",
-        "initial_points": "6060",
-        "mode": "contribution points on this Intelligent Contract",
-        "note_points": "0",
-        "points": "6060",
-        "problem": "verified-ethereum",
-        "returned_points": "1160",
-        "total_award_budgets": "469925",
-        "total_awarded": "468240",
-        "total_impact_points": "9375",
-        "total_initial_points": "458865",
-        "total_note_points": "11700",
-        "total_reserved_points": "1685",
-        "total_returned_points": "83865",
-        "transferable": false
-      },
-      "awardBudget": "325",
-      "initialPaid": "260",
-      "impactReserve": "65",
-      "reserveReturned": "0",
-      "reserveSettled": false,
-      "impact": {
-        "downstream": "pr-5806-ea126aaa98dc-2c2905a2d3f4",
-        "status": "provisional",
-        "budget": 65,
-        "band_points": 21,
-        "paid_points": "0",
-        "returned_points": "0",
-        "allocations": [
-          {
-            "band": 2,
-            "id": "pr-4011-be2871d1ecd7-5677d77dc530",
-            "points": "42",
-            "reason_excerpt": "Substantive reuse beyond routine infrastructure: the verified proof applies the earlier conditional LIFO simulation at actual mixed-update checkpoints, obtaining traversal termination, duplicate-free visitation and exact incidence cost. The eligible record states: \"The loop drains within cells.size pops and processes each reachable cell exactly once.\" It also supplies the twice-historical-edge scan count and conditional agreement with Mem.put. The downstream result establishes the missing class-closure and reachability conditions across interleaved links and writes, making these earlier conclu",
-            "reason_hash": "5c6e5d021f0228ddaa6b0b8ac71dae161dca63f5c2a97b7fe1608d2cf7d1a5ac"
-          }
-        ],
-        "reason": "Award two bands, paying 42 points from the existing 65-point reserve; the remaining 23 points return to the downstream contributor. The upfront payout and fixed total budget remain unchanged. The evidence supports meaningful reuse of one coherent earlier artifact, without artificial splitting, duplicate awards or circular attribution. Credit is for the demonstrated formal reuse, not discovery of standard graph-traversal mathematics. Band3 is not justified by the demonstrated scope, and the unused band is not allocated merely to exhaust the reserve."
-      },
-      "dependencies": [
-        "pr-4011-be2871d1ecd7-5677d77dc530"
-      ],
-      "report": "reports/pr-5806-ea126aaa98dc-2c2905a2d3f4.json",
-      "run": "https://github.com/MuncleUscles/verified-ethereum/actions/runs/52052166103",
-      "updatedAt": "2026-12-27T05:40:17.886Z",
-      "commentId": 8106605801,
-      "githubAuthorId": 208794750,
-      "prCreatedAt": "2026-12-26T23:41:47Z",
-      "needsResume": true,
-      "decidedAt": "2026-12-27T05:38:32.410Z"
     },
     {
       "id": "pr-5785-044409bd86f8-3a0558a09468",
