@@ -1,6 +1,34 @@
 {
   "entries": [
     {
+      "id": "pr-5806-ea126aaa98dc-2c2905a2d3f4",
+      "contract": "0x10092E065eA4cdbc29Be45Fc832E987b12192899",
+      "chainId": 61999,
+      "repository": "MuncleUscles/verified-ethereum",
+      "pr": 5806,
+      "head": "ea126aaa98dcf5136528d7b04532483b8caedb56",
+      "wallet": "0x51106dc53F1BDcCAc07aFcC62dc6092dcc096Be0",
+      "policy": "89c69349ce0e182352280be2e298f3e9c35563835f022cdeaf85953652556055",
+      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "leanVM execute: maintained adjacency and exact delayed-write traversal across interleaved links and writes",
+      "targets": "LeanVM.Prover.Exec.Mem LeanVM.Prover.Exec.Mem.ensure LeanVM.Parameters.E LeanVM.Prover.Exec.Fault LeanVM.Prover.Exec.Mem.put LeanVM.Prover.Exec.Mem.get LeanVM.Prover.Exec.Mem.link LeanVM.Prover.Exec.Mem.links LeanVM.Prover.Exec.Mem.members",
+      "status": "provisional",
+      "points": "0",
+      "impact": null,
+      "dependencies": [
+        "pr-4011-be2871d1ecd7-5677d77dc530"
+      ],
+      "report": "reports/pr-5806-ea126aaa98dc-2c2905a2d3f4.json",
+      "run": "https://github.com/MuncleUscles/verified-ethereum/actions/runs/52052166103",
+      "updatedAt": "2026-12-27T05:33:12.035Z",
+      "commentId": 8106605801,
+      "githubAuthorId": 208794750,
+      "prCreatedAt": "2026-12-26T23:41:47Z",
+      "needsResume": true
+    },
+    {
       "id": "pr-5819-9dc78d8f4657-13fea9d5fcce",
       "contract": "0x10092E065eA4cdbc29Be45Fc832E987b12192899",
       "chainId": 61999,
@@ -24,34 +52,6 @@
       "commentId": 8107518553,
       "githubAuthorId": 109879760,
       "prCreatedAt": "2026-12-27T00:22:43Z",
-      "needsResume": true
-    },
-    {
-      "id": "pr-5806-ea126aaa98dc-2c2905a2d3f4",
-      "contract": "0x10092E065eA4cdbc29Be45Fc832E987b12192899",
-      "chainId": 61999,
-      "repository": "MuncleUscles/verified-ethereum",
-      "pr": 5806,
-      "head": "ea126aaa98dcf5136528d7b04532483b8caedb56",
-      "wallet": "0x51106dc53F1BDcCAc07aFcC62dc6092dcc096Be0",
-      "policy": "89c69349ce0e182352280be2e298f3e9c35563835f022cdeaf85953652556055",
-      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "leanVM execute: maintained adjacency and exact delayed-write traversal across interleaved links and writes",
-      "targets": "LeanVM.Prover.Exec.Mem LeanVM.Prover.Exec.Mem.ensure LeanVM.Parameters.E LeanVM.Prover.Exec.Fault LeanVM.Prover.Exec.Mem.put LeanVM.Prover.Exec.Mem.get LeanVM.Prover.Exec.Mem.link LeanVM.Prover.Exec.Mem.links LeanVM.Prover.Exec.Mem.members",
-      "status": "provisional",
-      "points": "0",
-      "impact": null,
-      "dependencies": [
-        "pr-4011-be2871d1ecd7-5677d77dc530"
-      ],
-      "report": "reports/pr-5806-ea126aaa98dc-2c2905a2d3f4.json",
-      "run": "https://github.com/MuncleUscles/verified-ethereum/actions/runs/52052166103",
-      "updatedAt": "2026-12-27T05:33:01.906Z",
-      "commentId": 8106605801,
-      "githubAuthorId": 208794750,
-      "prCreatedAt": "2026-12-26T23:41:47Z",
       "needsResume": true
     },
     {
