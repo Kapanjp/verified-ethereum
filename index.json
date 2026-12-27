@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Kraken x86-64 PALIGNR fusion exact frontier: byte shifts compose with saturation at 16, immediate recoverable up to saturation, halves split disjointly (formal)",
       "targets": "Min.min",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5787-8f5e057fca9e-43400a8e9def.json",
       "run": "https://github.com/MuncleUscles/verified-ethereum/actions/runs/52040014526",
-      "updatedAt": "2026-12-27T04:06:40.947Z",
+      "updatedAt": "2026-12-27T04:06:46.481Z",
       "commentId": 8104608417,
       "githubAuthorId": 280220303,
       "prCreatedAt": "2026-12-26T22:16:21Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T04:06:46.481Z"
     },
     {
       "id": "pr-5479-5ffa8fc76f85-0bdc82ca1d3f",
