@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "leanVM WHIR inducedWeight exact terminal-coordinate frontier: affine slope, surjective iff slope nonzero, exact fiber (formal)",
       "targets": "LeanVM.Parameters.E LeanVM.Protocol.Verifier.inducedWeight LeanVM.Parameters.instAddE LeanVM.Parameters.instZeroE LeanVM.Parameters.instMulE LeanVM.Parameters.instSubE LeanVM.Parameters.instOneE lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5811-f7c23032526c-1920e734db0e.json",
       "run": "https://github.com/MuncleUscles/verified-ethereum/actions/runs/52052166103",
-      "updatedAt": "2026-12-27T05:35:23.940Z",
+      "updatedAt": "2026-12-27T05:35:29.475Z",
       "commentId": 8106929028,
       "githubAuthorId": 279906108,
       "prCreatedAt": "2026-12-26T23:58:38Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T05:35:29.475Z"
     },
     {
       "id": "pr-5806-ea126aaa98dc-2c2905a2d3f4",
