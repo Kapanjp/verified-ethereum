@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "leanVM WHIR prover dotA/eqTable/mleA exact frontier: OOD dot equals multilinear fold iff table covers the cube (formal)",
       "targets": "LeanVM.Parameters.E LeanVM.Prover.eqTable NPow.toPow Monoid.toNPow LeanVM.Prover.dotA LeanVM.Prover.mleA lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5784-b7658a1d35c0-dd80d92cba72.json",
       "run": "https://github.com/MuncleUscles/verified-ethereum/actions/runs/52039859780",
-      "updatedAt": "2026-12-27T03:38:57.315Z",
+      "updatedAt": "2026-12-27T03:39:03.341Z",
       "commentId": 8104440487,
       "githubAuthorId": 280220303,
       "prCreatedAt": "2026-12-26T22:07:28Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T03:39:03.341Z"
     },
     {
       "id": "pr-5776-df5eed50b385-829df6b56bac",
