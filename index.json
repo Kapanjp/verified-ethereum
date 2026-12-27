@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Kraken AArch64 evalUBFM exact parameter space: bits^2 distinct functions, no aliasing beyond residues (formal)",
       "targets": "RegWidth.bits RegWidth.type NPow.toPow Monoid.toNPow MemWidth.bits instToExprRegWidth.toExpr MemWidth.W32 MemWidth.W64 GE.ge RegWidth evalUBFM lambda MemWidth ite",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5770-b317f5649d24-c7c46a10bfd6.json",
       "run": "https://github.com/MuncleUscles/verified-ethereum/actions/runs/52039859780",
-      "updatedAt": "2026-12-27T02:53:07.583Z",
+      "updatedAt": "2026-12-27T02:53:14.423Z",
       "commentId": 8103047265,
       "githubAuthorId": 280332885,
       "prCreatedAt": "2026-12-26T20:52:38Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T02:53:14.423Z"
     },
     {
       "id": "pr-5778-6400e09be817-3229ff9ddb89",
