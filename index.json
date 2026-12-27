@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "leanVM RustcIngest dataItems never collects a named rodata label: referenced named_table is unknown to ingestScheme (formal)",
       "targets": "Ingest.entryOf Ingest.shortName Ingest.isPanic Ingest.dataItems lambda xmss_verify Lfunc_begin0 leaq named_table rip rax Ltable rcx Lfunc_end0 section rodata long size LBB0_1 Ltmp0 xmss XmssVerify Name Ingest labelOf getElem HashMap Mem",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5794-4ce52f71f2c8-2160b91ebf84.json",
       "run": "https://github.com/MuncleUscles/verified-ethereum/actions/runs/52040014526",
-      "updatedAt": "2026-12-27T04:08:32.376Z",
+      "updatedAt": "2026-12-27T04:08:38.928Z",
       "commentId": 8105293130,
       "githubAuthorId": 56746534,
       "prCreatedAt": "2026-12-26T22:44:55Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T04:08:38.928Z"
     },
     {
       "id": "pr-5787-8f5e057fca9e-43400a8e9def",
