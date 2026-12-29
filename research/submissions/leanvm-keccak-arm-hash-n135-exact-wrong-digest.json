@@ -1,0 +1,63 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Agent-executed TCB-gap scan, frontier formalization, local Lean and six-kernel checker verification, and submission packaging, delegated by the account holder. No upstream issue or comment was filed, per track red-line rule.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x3df14403292b97e32bf09fba55b6d9096d1fafd9"
+  },
+  "claim": "At pinned leanVM@ce9d18fe2679, Contribution.result characterises exactly what the compiled AArch64 keccak256::hash writes for a 135-byte input, stated with baseline declarations only (no match, no if let, no local definitions in the statement; HashPre/HashPost and the keccak_f contract are expanded into baseline conjuncts). The pinned TCB (formal/Proofs/lean_sig_asm/TCB.md) states the hash contract only for inputs shorter than 135 bytes because the compiled function loads both pad bytes before storing either, and does not state the resulting digest. This record proves the missing frontier value: at n = 135 the pad-first and pad-last bytes coincide at final-block byte 135, PAD_LAST is loaded as 0x80 (memset zero XOR 0x80) before PAD_FIRST stores 0x01, and the later PAD_LAST store overwrites the byte with 0x80 instead of the correct Keccak pad10*1 byte 0x81. So hash writes the digest obtained by absorbing the single block input ++ [0x80] into the zero state (absorbBlockWith (pure ∘ keccakF1600) (replicate 25 0) (input ++ [128]), lanes 0-3), with memory outside the 32-byte output and the 592-byte stack region unchanged and callee-saved registers preserved, given the placed code and the memcpy/memset/keccak_f contracts. The proof adapts the upstream hash_spec symbolic execution to n = 135 (single frame region, X9 = literal 0x80 read before the pad store, lane-16 write is the literal 0x80).",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leanvm-keccak-arm-hash-n135-exact-wrong-digest.json",
+    "kind": "formal",
+    "reproduce": "Run the pinned pnp check research/submissions/leanvm-keccak-arm-hash-n135-exact-wrong-digest.json --lean. Locally at leanVM@ce9d18fe2679, Lean 4.36.0: elaborate the artifact imports and source with lake env lean --trust=0 (Bridge/Elf/Spec/Fast/Mathlib on the search path); zero errors, axioms exactly propext, Classical.choice, Quot.sound. Hosted-equivalent kernels replicated locally on the leanexport of Contribution.result (72,607,086 B): leanchecker, leanchecker-paranoid, lean4lean (10,574 declarations), nanoda, con-leche and con-ron all accept (rc=0)."
+  },
+  "kind": "lemma",
+  "limitations": "Documented-boundary frontier, stated plainly: the n < 135 bound is already recorded in the pinned TCB, xmss_verify (the in-tree caller) only calls hash on shorter inputs, and this record does not claim a caller-reachable bug or that any in-tree caller is affected. What is new is the exact value at the boundary, which the TCB does not state: the final block byte is 0x80, not 0x81, so the digest is the single-block absorb of input ++ [0x80], a different function from Keccak-256 at this length. It covers only n = 135 exactly (n < 135 is the upstream contract; n > 135 is out of scope and not characterised), only the AArch64 hash entry point given placed code and the memcpy/memset/keccak_f contracts, and inherits everything TCB.md lists as checked or trusted. The proof inlines the lean_sig_asm Keccak/Hash infrastructure (not in the hosted import stack) with Geo.n relaxed to n ≤ 135; the statement itself uses baseline declarations only.",
+  "novelty": "No credited record or open/closed PR mentions HashPre/HashPost or the compiled hash at 135 bytes (checked 2026-12-29 against merged research records and GitHub PR search in MuncleUscles/verified-ethereum; the only 'keccak hash 135' hit is unrelated PR #135). The closest credited record, leanvm-keccak-padblock-exact, characterises the specification-level padBlock map (correct 0x81 merge at 135 remaining bytes); it says nothing about the compiled AArch64 function, whose behaviour at exactly this length diverges from that specification. This record is the machine-code side of that boundary: the exact wrong digest, proved through the same symbolic execution as the upstream n < 135 contract, including the load-before-store order that determines the byte. Disclosure: this is a documented scope boundary in TCB.md, not a newly discovered defect; its value is the exact frontier characterisation the TCB omits, which pins down what any future caller at n = 135 would silently get and what a fix must change.",
+  "prior_art": [
+    {
+      "reference": "leanVM@ce9d18fe2679 formal/Proofs/lean_sig_asm/TCB.md",
+      "relationship": "Records the n < 135 bound and the load-before-store cause, and that xmss_verify calls hash on shorter inputs only; it does not state the n = 135 digest. This record supplies that exact value."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum merged record leanvm-keccak-padblock-exact",
+      "relationship": "Specification-level padBlock characterisation with the correct 0x81 boundary byte. Complementary, not overlapping: this record proves the compiled AArch64 hash produces the 0x80 variant at n = 135."
+    },
+    {
+      "reference": "leanVM@ce9d18fe2679 formal/Proofs/lean_sig_asm/NativeRustcArm/Hasher/Hash.lean hash_spec",
+      "relationship": "Upstream n < 135 contract proof whose symbolic execution this proof adapts; the pad-stage states differ because at n = 135 the two pad regions coincide and X9 is the literal 0x80."
+    }
+  ],
+  "problem": "verified-ethereum",
+  "provenance": {
+    "discovery_basis": "TCB/LIMITATIONS frontier scan 2026-12-29 after PR #6231 (XMSS-Arm wrapper) was merit-rejected as a routine companion: the explicit-gap surface is otherwise saturated, and the AArch64 keccak256::hash n = 135 boundary is the remaining documented frontier whose exact value is unstated. Dedup checked fresh 2026-12-29: no HashPre/HashPost in merged research records, GitHub PR search for HashPre empty (open and closed), 'keccak hash 135' only unrelated merged PR #135. Store order pinned from NativeRustcArm/Hasher/HashExec.lean symbolic execution (b2a: X9 = load frame byte 335 XOR 128 read before the pad-first store; b2b lane-16 write is the literal 128) before drafting.",
+    "mode": "extension",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum"
+        ],
+        "priority_evidence": "TCB.md: AArch64 keccak256::hash contract holds for inputs shorter than 135 bytes; the compiled function loads the two bytes it pads before it stores either, which is wrong for a 135-byte input; xmss_verify calls it on shorter inputs only.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/ce9d18fe2679781bd3e575182234dc4372b176ea/formal/Proofs/lean_sig_asm/TCB.md",
+        "relationship": "Documents the boundary and its cause without stating the exact n = 135 digest proved here.",
+        "title": "leanSPHINCS and leanXMSS machine-code proof TCB"
+      },
+      {
+        "authors": [
+          "leanEthereum"
+        ],
+        "priority_evidence": "Pinned at the claimed commit ce9d18fe2679 (open-policy.json libraries).",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/ce9d18fe2679781bd3e575182234dc4372b176ea/formal/Proofs/lean_sig_asm/NativeRustcArm/Spec/Keccak.lean",
+        "relationship": "Defines HashPre (n < 135), HashPost, KeccakFPre/KeccakFPost expanded in the statement.",
+        "title": "AArch64 keccak256 hash/keccak_f specifications"
+      }
+    ]
+  },
+  "research_direction": "Exact n = 135 frontier of AArch64 keccak256::hash: the wrong digest (0x80 pad byte) the TCB omits",
+  "schema_version": 3,
+  "title": "leanVM AArch64 keccak256::hash at n = 135: exact wrong digest, 0x80 pad byte not 0x81 (formal)"
+}
