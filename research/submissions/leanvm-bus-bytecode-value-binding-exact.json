@@ -1,0 +1,80 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Agent-executed repin audit, dedup, formalization, local Lean and six-kernel verification, and packaging, delegated by the account holder. No upstream issue or comment filed.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x3df14403292b97e32bf09fba55b6d9096d1fafd9"
+  },
+  "claim": "At pinned leanVM@10faa2fcad8f, Contribution.result is a baseline-only exact binding frontier for the redesigned bus fingerprint. (1) busBits = 4 and eqKernel at any point has exactly 2^length weights, so a four-challenge slot point gives 16 weights with full take-3/take-6 windows. (2) Coefficient exactly 1: for every weights list, memory, memoryLow, bytecodeLow, value, shift d, pc and counters, fingerprints with value + d is the explicit three-entry list with state and memory dots unchanged and third entry dot (weights.take 3) [sepBytecode, indexMle bytecodeLow, bytecodeCount] + value + d. (3) The value is uniquely determined by the fingerprints (equal fingerprints, other inputs fixed, iff equal values) for every weights list, hence at eqKernel slotPoint for every slot point, including a3 = 1 where tuple blocks collapse. (4) Exact fiber over all inputs: state dots equal, memory dots equal, bytecode dot plus value equal. (5) accumulateSide forms are independent of the framework fingerprints and its totals for two fingerprint lists sum to their known terms. No soundness claim.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leanvm-bus-bytecode-value-binding-exact.json",
+    "kind": "formal",
+    "reproduce": "Run the pinned pnp check research/submissions/leanvm-bus-bytecode-value-binding-exact.json --lean. Locally at leanVM@10faa2fc, Lean 4.36.0, lake env lean --trust=0 in formal/Spec: zero errors, axioms exactly propext, Classical.choice, Quot.sound; leanchecker, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron all accept the leanexport (rc=0). Sizes/times in package README."
+  },
+  "kind": "lemma",
+  "limitations": "Exact binding frontier, not soundness: nothing shows the deferred value equals the stacked bytecode evaluation at bytecodeLow ++ slotPoint, bounds cheating probability, or touches verifyExecution acceptance. The coefficient-1 law is read off the redesigned fingerprints definition; its content is the quantified package (injectivity with no exceptional locus, full fiber, accumulateSide totals law). Scope is framework fingerprints and the bus phase at this pin; table-block blockForm, constraint tuples, aggregate deferral, and the old bytecodeShare design beyond the disclosed contrast are outside it.",
+  "novelty": "Dedup fresh 2026-12-30, three layers. Closest credited: leanvm-bytecode-share-terminal-binding (#1184, b813e679), old-design trichotomy where a zero slot weight leaves the deferred value unbound; at 10faa2fc the bytecodeShare sumcheck is deleted, weights are correlated eqKernel slotPoint, and the value is additive in fingerprints, reversing the conclusion (coefficient identically 1, no unbound slot point). Disjoint credited: bytecode-share weights/low joint fiber, bus GKR interface, batched bytecode weight (all old pin/design). Open at 10faa2fc disclosed: #6440 (a3 = 1 tuple-block collapse to beta; complementary, clause (3) keeps the value bound there), #6468 (Rust verify_bus_balance equality), #6474 (cross-table isolation), #6472 (table-sumcheck fold). Closed #6272/#2291/#1910/#482 are old independent-weight fingerprints/bytecodeShare. None states the shift law, no-exceptional injectivity, full fiber, at this pin.",
+  "prior_art": [
+    {
+      "reference": "leanVM@10faa2fcad8f formal/Spec/Verifier/Bus.lean (fingerprints, verifyBusBalance, BusResult)",
+      "relationship": "Defines the redesigned fingerprints with the value additive outside the take-3 dot, the eqKernel slotPoint weights, and the single value read returned as bytecodeValue; this record states its exact binding frontier."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum merged record leanvm-bytecode-share-terminal-binding (PR #1184, b813e679)",
+      "relationship": "Old-design terminal trichotomy: zero slot weight leaves the deferred value unbound. The pin delta deletes that mechanism; this record proves the reversed conclusion at the new pin."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum open PR #6440 (bus fingerprint collapse at a3 = 1, 10faa2fc)",
+      "relationship": "Tuple blocks of at most 8 coordinates collapse to beta at a3 = 1. Complementary: the bytecode value coefficient stays 1 at that same locus, proved here."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum open PR #6468 (Rust verify_bus_balance equals verifyBusBalance, 10faa2fc)",
+      "relationship": "Implementation equality for the same phase; states no value-binding frontier. The census here is the Lean-side read/return shape the binding law attaches to."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum merged records leanvm-bytecode-share-weights-low-joint-fiber-exact, leanvm-bus-gkr-interface-exact, leanvm-batched-bytecode-weight-exact",
+      "relationship": "Old-pin bytecodeShare fiber, bus GKR interface, and batched weight binding respectively; all predate the correlated-weights redesign and none covers fingerprints at 10faa2fc."
+    }
+  ],
+  "problem": "verified-ethereum",
+  "provenance": {
+    "discovery_basis": "Repin audit 2026-12-30, pin ce9d18fe to 10faa2fc: bus redesign deleted the bytecodeShare sumcheck, replaced 16 independent weights with eqKernel slotPoint, and made the bytecode value additive outside the take-3 dot, reversing the credited trichotomy. Best remaining first-mover exact lemma after dedup vs open #6440/#6468/#6472/#6474 and credited records; built checker-verified while the claim slot was occupied. Dedup: gh PR search fingerprints/bytecodeValue/verifyBusBalance/bytecodeShare/eqKernel/slotPoint plus local records grep.",
+    "mode": "extension",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum"
+        ],
+        "priority_evidence": "Bus.lean fingerprints: [dot (weights.take 3) [sepState, pc, gpow 0], dot (weights.take 6) ([sepMem, indexMle memoryLow, memoryCount] ++ memory), dot (weights.take 3) [sepBytecode, indexMle bytecodeLow, bytecodeCount] + bytecodeShare]; verifyBusBalance samples slotPoint with busBits challenges, weights := eqKernel slotPoint, reads one value scalar, feeds fingerprints to push (gpow 0, 1, 1) and pull (pcFinal, memoryFinal, bytecodeFinal) accumulateSide, and returns bytecodeLow ++ slotPoint with that value.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/10faa2fcad8ff4b03b049d722e8d1549497084e7/formal/Spec/Verifier/Bus.lean",
+        "relationship": "Defines the exact objects whose value-binding frontier, fiber, consumer law and read census are proved.",
+        "title": "Sumcheck, the bus and the table sumcheck"
+      },
+      {
+        "authors": [
+          "leanEthereum"
+        ],
+        "priority_evidence": "Layout.lean: busBits = 4 (the bus communicates tuples of 2^busBits field elements); sepState = 1, sepMem = gen, sepBytecode = gen ^ 2, sepConstraint = gen ^ 3.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/10faa2fcad8ff4b03b049d722e8d1549497084e7/formal/Spec/Verifier/Layout.lean",
+        "relationship": "Pins the four-challenge slot point and the separator constants appearing in the fingerprint dots.",
+        "title": "The verifier's layout"
+      },
+      {
+        "authors": [
+          "leanEthereum"
+        ],
+        "priority_evidence": "Multilinear.lean: eqKernel point is the 2^|point| equality weights, first coordinate the lowest bit, defined by folding out.map (· * (1 + r)) ++ out.map (· * r) from [1]; dot is the zipWith product fold.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/10faa2fcad8ff4b03b049d722e8d1549497084e7/formal/Spec/Verifier/Multilinear.lean",
+        "relationship": "Defines the correlated weights whose length and windows clause (1) pins exactly.",
+        "title": "Verifier arithmetic"
+      }
+    ]
+  },
+  "research_direction": "bus bytecode value binding: coefficient exactly 1, no unbound slot point, exact fiber",
+  "schema_version": 3,
+  "title": "leanVM bus bytecode value binding exact: coefficient 1 at every slot point, no unbound case (formal)"
+}
