@@ -1,0 +1,54 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Agent-executed volume-mode candidate screening with fresh PR title dedup (open+closed+merged), whole-message sponge permutation budget derivation over every message length, local Lean compile and six-kernel checker verification, and submission packaging, delegated by the account holder. No upstream issue or comment was filed, per track red-line rule.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x3df14403292b97e32bf09fba55b6d9096d1fafd9"
+  },
+  "claim": "At the track pin leanVM@1dc254984 Spec.Keccak, for every message length n the sponge budget is exact: rate 136 bytes, 17 absorbed lanes, 8 capacity lanes, 24 rounds per permutation, n/136+1 permutations, padded length and overhead 136-n%136 with frontier at residues 0 and 135, lane/round totals, the pi permutation table, batch and digest budgets, and an absorbWith counting proof of exactly w+1 permutation applications. Consumer: a prover budgeting Keccak permutations and rounds per hashed byte; a wrong rate or padding count misprices every hash in the system. Anchoring gap: the pinned Spec defines the sponge, not the length-quantified permutation budget.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/ve-keccak-sponge-budget-exact.json",
+    "kind": "formal",
+    "reproduce": "pnp check research/submissions/ve-keccak-sponge-budget-exact.json with the pinned verified-ethereum config; artifact source compiles under Lean 4.36.0 importing Spec.Keccak, no sorry, no private declarations, no match in the root statement, six-kernel checker gate passed on the final artifact bytes."
+  },
+  "kind": "lemma",
+  "limitations": "Permutation counting over the pinned sponge definition; no collision or preimage security claim. Routine-companion risk to #1991 acknowledged.",
+  "novelty": "Fresh PR title searches 2027-01-02 (keccak sponge / sponge permutation budget / permutation count keccak / padding frontier keccak / absorb count): nearest closed #1991 sponge absorb exact (17 rate lanes, 8 capacity, digest lanes), closed #4146 state codec frontier, merged #3268 collision bound, merged #4959 duplex query cost. None states the permutation/round budget quantified over every message length with the padding frontier and absorb count.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1991",
+      "relationship": "Closed sponge absorb lane exactness; this bundle adds the length-quantified permutation, round and padding budget over every message length."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/4146",
+      "relationship": "Closed sponge state codec frontier; disjoint object, no permutation budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/3268",
+      "relationship": "Merged sponge collision bound; security statement, not a permutation or round count."
+    }
+  ],
+  "problem": "verified-ethereum",
+  "provenance": {
+    "discovery_basis": "Volume-mode verified-ethereum slot refill 2027-01-02 after PR #6852 was rejected on merit. Whole-system resource-budget candidate: the pinned Spec.Keccak fixes the sponge but states no length-quantified permutation totals a prover or verifier can provision against.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "priority_evidence": "Pinned upstream commit predates this submission; the budget totals, frontiers and theorem are original to this record.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/1dc254984ed1ec6e8256bced8fe210871df777e2/formal/Spec/Keccak.lean",
+        "relationship": "Keccak sponge constants and padBlock are the pinned declarations in the root statement, imported directly via Spec.Keccak.",
+        "title": "Keccak sponge spec at the track pin leanVM@1dc254984"
+      }
+    ]
+  },
+  "research_direction": "leanVM Keccak sponge permutation budget exact, every message length: n/136+1 permutations, 17 rate + 8 capacity lanes, 24 rounds, padding frontier (formal)",
+  "schema_version": 3,
+  "title": "leanVM Keccak sponge permutation budget exact, every message length: n/136+1 permutations, 17 rate + 8 capacity lanes, 24 rounds, padding frontier (formal)"
+}
