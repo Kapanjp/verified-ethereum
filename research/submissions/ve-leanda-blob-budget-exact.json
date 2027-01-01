@@ -1,0 +1,50 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Agent-executed volume-mode candidate screening with fresh PR title dedup (open+closed+merged), whole-blob budget derivation over all admissible LeanDA matrices, local Lean compile and six-kernel checker verification, and submission packaging, delegated by the account holder. No upstream issue or comment was filed, per track red-line rule.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x3df14403292b97e32bf09fba55b6d9096d1fafd9"
+  },
+  "claim": "At leanVM@1dc254984 Spec.Schemes.LeanDa, for every admissible row count r in 1..32 the whole-blob budget is exact: 128r live cells, 16,384r symbols, 262,144r live bytes against the 4,096-cell / 8,388,608-byte padded commitment, payload capacity 131,072r bytes, exactly 8,192 Keccak hashes and 8,650,752 hashed bytes for every matrix, a 2,432-byte opening budget, sampling and byte-budget frontiers, padding multipliers, cell-position uniqueness and the exact row table. Consumer: a DA node or sampler provisioning bandwidth, storage and hashing per blob; if any constant were wrong the provisioning and the opening-size accounting would be wrong by that factor. Anchoring gap: the pinned Spec states the construction, not the whole-blob totals over all admissible matrices.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/ve-leanda-blob-budget-exact.json",
+    "kind": "formal",
+    "reproduce": "pnp check research/submissions/ve-leanda-blob-budget-exact.json with the pinned verified-ethereum config; artifact source compiles under Lean 4.36.0 importing Spec.Field and Spec.Schemes.LeanDa (verified identical at the current pin leanVM@1dc254984), no sorry, no private declarations, no match in the root statement, six-kernel checker gate passed on the final artifact bytes."
+  },
+  "kind": "lemma",
+  "limitations": "Budget arithmetic over the pinned constants and matrix shape; no binding, soundness or erasure-correctness claim. Companion risk to occupancy/binding neighbours acknowledged in volume mode.",
+  "novelty": "Fresh PR title searches 2027-01-02 in MuncleUscles/verified-ethereum (open+closed+merged): \"LeanDA blob budget\", \"whole-blob budget\", \"262144 blob\", \"8192 hashes LeanDA\" all 0 hits. Nearest neighbours disclosed: open #5397 commitment binding, open #3194 occupancy law at 32x128. None states the whole-blob byte/hash/opening budget over all admissible matrices.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/5397",
+      "relationship": "Open commitment-binding submission (disclosed). This bundle is the byte/hash/opening provisioning budget over all admissible matrices, not binding."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/3194",
+      "relationship": "Open occupancy law at 32x128 (disclosed). Disjoint sampling-occupancy object; no whole-blob totals."
+    }
+  ],
+  "problem": "verified-ethereum",
+  "provenance": {
+    "discovery_basis": "Volume-mode verified-ethereum slot refill 2027-01-02 after PR #6808 merged credited 650 points. Whole-system resource-budget candidate: the pinned LeanDa spec fixes the matrix shape but states no whole-blob totals a DA node, sampler or aggregator can provision against.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "priority_evidence": "Pinned upstream commit predates this submission; the budget totals, frontiers and theorem are original to this record.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/1dc254984ed1ec6e8256bced8fe210871df777e2/formal/Spec/Schemes/LeanDa.lean",
+        "relationship": "LeanDa constants and matrix shape are the pinned declarations in the root statement, imported directly; file verified identical between the earlier pin and the current pin leanVM@1dc254984.",
+        "title": "LeanDA scheme shape at the track pin leanVM@1dc254984"
+      }
+    ]
+  },
+  "research_direction": "leanVM LeanDA whole-blob budget exact, all admissible matrices: 262,144 B/blob, 8,192 hashes, 2,432 B opening, sampling and padding frontiers (formal)",
+  "schema_version": 3,
+  "title": "leanVM LeanDA whole-blob budget exact, all admissible matrices: 262,144 B/blob, 8,192 hashes, 2,432 B opening, sampling and padding frontiers (formal)"
+}
