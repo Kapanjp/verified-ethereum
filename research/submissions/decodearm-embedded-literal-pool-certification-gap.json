@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "DecodeArm cannot certify embedded literal pools: one 4-byte .word between 2 instructions fails both slices (formal)",
+  "claim": "At leanVM@10faa2fc, Bridge.Elf.Binary.DecodeArm.matchArmProgram certifies a two-instruction program (nop; ret) against its exact 8 linked bytes, but inserting one 4-byte literal-pool .word (0x12345678) between the instructions makes certification impossible at either slice length: the exact 12-byte linked slice (nop, pool word, ret) is rejected with 'AArch64 byte length mismatch at 0x1000: got 12, expected 8' because countArmInstrs counts only .instr directives, and the 8-byte instruction-only slice is rejected with 'unexpected data directive in AArch64 code section at 0x1004'. A 4-byte .byteArray jump-table entry fails identically at 12 bytes. Yet armProgramLabels places a label after the pool at base+8, so the label table and flat layout already account the data size the matcher refuses. Consumer: verifyArmElfBytes slices countArmInstrs prog * 4 bytes and calls matchArmProgram, so any proved AArch64 function with an embedded literal pool or jump table - the standard AArch64 idiom for loading 32/64-bit constants and switch tables - cannot certify against its correctly linked ELF bytes. Fix direction: make the matcher consume .word/.byteArray data at its layout size (checking pool bytes) instead of counting instructions only.",
+  "novelty": "First embedded-data/literal-pool certification-gap witness for DecodeArm. Fresh PR title searches in MuncleUscles/verified-ethereum on 2027-01-01 (open+closed): 'embedded literal pool', 'matchArmProgram word', 'countArmInstrs data', 'unexpected data directive', 'literal-pool program certify', 'matchArmProgram data directive', 'literal pool matchArmProgram', 'data directive decoder arm' all 0 hits; no credited record states the data-directive rejection. Neighbours disclosed: merged DecodeArm records cover ADRP relaxation, HINT NOP space, non-scalar rejection, lo12 matcher asymmetry, PC-relative absolute target, widening multiplies and sign-extending loads - all instruction-decoding claims, none about .word/.byteArray directives in the program matcher.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/tree/research/research/submissions/leanvm-decodearm-pc-relative-absolute-target-defect.json",
+      "relationship": "Merged DecodeArm matcher defect (disclosed): PC-relative absolute-target handling. Different mechanism; this record is the data-directive certification gap, no claim there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/tree/research/research/submissions/decodearm-adrp-relax-eval-position.json",
+      "relationship": "Merged ADRP relaxation record (disclosed): instruction-level matcher behaviour. No .word/.byteArray directive claim."
+    }
+  ],
+  "research_direction": "DecodeArm program-matcher coverage of embedded data directives (literal pools, jump tables) against linked AArch64 ELF bytes.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/10faa2fcad8ff4b03b049d722e8d1549497084e7/formal/Bridge/Elf/Binary/DecodeArm.lean",
+        "title": "DecodeArm matcher at the track pin leanVM@10faa2fc",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "matchArmProgram, countArmInstrs and armProgramLabels are the pinned declarations in the root statement, imported directly; no transcription. Pin version differs from the local ce9 checkout only by UMADDL/UMULH decode arms (verified by diff 2027-01-01), which do not affect this statement.",
+        "priority_evidence": "Pinned upstream commit long predates this submission; the witness programs and theorem are original to this record."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/10faa2fcad8ff4b03b049d722e8d1549497084e7/formal/Bridge/Elf/Arm/BinaryBridge.lean",
+        "title": "verifyArmElfBytes consumer at the track pin",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Shows the caller consequence: verifyArmElfBytes slices countArmInstrs prog * 4 bytes and calls matchArmProgram, so a data directive in the proved program fails linked-ELF certification.",
+        "priority_evidence": "Pinned upstream commit long predates this submission."
+      }
+    ],
+    "discovery_basis": "Volume-mode verified-ethereum slot refill 2027-01-01. Scouted from the pinned DecodeArm source after fresh dedup showed instruction-decoding families saturated; comparing countArmInstrs/matchArmProgram (instruction-only) against armProgramLabels (data-size-aware) exposed the asymmetry, witnessed by kernel-checked concrete programs."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/decodearm-embedded-literal-pool-certification-gap.json",
+    "reproduce": "pnp check research/submissions/decodearm-embedded-literal-pool-certification-gap.json with the pinned verified-ethereum config; artifact source compiles under Lean 4.36.0 importing Bridge.Elf.Binary.DecodeArm, no sorry, no private declarations."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x3df14403292b97e32bf09fba55b6d9096d1fafd9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Agent-executed volume-mode candidate screening with fresh PR title dedup (open+closed), scouting in pinned DecodeArm source, witness construction, local Lean compile and six-kernel checker verification, and submission packaging, delegated by the account holder. No upstream issue or comment was filed, per track red-line rule."
+  },
+  "limitations": "Matcher-level witnesses at the DecodeArm layer that verifyArmElfBytes consumes, not a full verifyArmElf spec/layout witness. The matcher documents a 1-to-1 .instr correspondence and current consumers may keep data in separate sections, so a jury could read this as documented scope; the claim is the asymmetry with armProgramLabels/layout accounting and the certification consequence for embedded literal pools and jump tables, not a soundness hole."
+}
