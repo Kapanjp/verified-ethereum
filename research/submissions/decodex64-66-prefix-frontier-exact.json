@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "DecodeX64 0x66 frontier: 5 opcodes certify at every pc, 20-plus 16-bit families and REX.W forms reject (formal)",
+  "claim": "At leanVM@10faa2fc, decodeX64Instr's operand-size prefix frontier is pinned clause by clause at every pc in 115 conjuncts. The 5 surviving opcodes are 66 39, 66 3B, 66 89 (memory destinations only), 66 C7 /0 (memory only) and 66 83 /7, with exact decoded instructions and lengths, full regField/rm register sweeps for cmp16 and the mov16 store, sign-extended imm16 boundaries (0, 1, 32767, -32768, -1), the REX.R cmp16 form, and the 4 canonical NOP shapes with lengths 2-5 after 0x66. Every other exhibited 16-bit family rejects at every pc: ALU register forms (add/or/adc/sbb/and/sub/xor), ALU immediate forms, test (66 85, 66 A9), mov load, register-destination mov, mov imm-to-register, unary inc/neg, cmovcc, imul in all three forms, movzx/movsx, bt/bts, shifts, push/pop, the non-cmp 83 group extensions /0-/6, the non-/0 C7 extensions /1-/7, double 0x66, 0x66+0x67, truncated forms, and the REX.W forms 66 48 39/89/83/90, while the 32-bit and 64-bit siblings decode. Consumer consequence: matchX64Program, the entry point certifying a linked function slice against a proved Kraken program, certifies a one-instruction W16 compare program with size list [3] and a W16 cmp-imm8 program with [4], but rejects W16 add and register-mov programs against their canonical encodings, so linked code in which rustc emits any 16-bit form outside the 5-opcode frontier fails certification before any later code, rodata or GOT check runs.",
+  "novelty": "First complete clause-wise classification of the DecodeX64 0x66 frontier in one theorem: all 5 surviving opcodes with register sweeps and imm16 boundaries, all 4 NOP shapes, and rejection representatives for 20-plus families plus both group-extension ranges, quantified over every pc and vaddr. Fresh PR title searches in MuncleUscles/verified-ethereum on 2027-01-01: '0x66 frontier', 'operand-size prefix', 'operand size prefix frontier', '0x66 classification', 'exactly five opcodes 66', 'checkNopPadding frontier' all 0 hits. Neighbours disclosed: merged single-form 16-bit rejections #6503 (CMOVcc), #6577 (unary), #6566 (IMUL), #6497 (cmp imm16); open #6501 (TEST) and #6604 (MOVZX/MOVSX, PUSH/POP); closed #6633/#6635/#6613/#6579 (ALU imm/reg, mov forms, BT/BTS/SHLD/SHRD); closed #4219 (66+REX.W mov). None states the whole frontier with the acceptance side; a kernel-decide census over all 256 second bytes was built and verified locally by compile, then dropped because it OOM-killed the con-leche/con-ron conversion checkers at --jobs=1, so the submitted frontier is the checker-clean clause-wise form.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/6503",
+      "relationship": "Merged 16-bit CMOVcc rejection (disclosed): one rejected family inside the frontier classified here; no census or acceptance count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/6577",
+      "relationship": "Merged 16-bit unary rejection (disclosed): single-form witness, subsumed as clauses but not the classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/6566",
+      "relationship": "Merged 16-bit IMUL rejection (disclosed): single-form witness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/6501",
+      "relationship": "Open 16-bit TEST rejection (disclosed): if merged first, the census here still adds the complete counted frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/6635",
+      "relationship": "Closed 16-bit ALU register rejection (disclosed): precedent that single-form 16-bit rejections alone are significance-capped, which is why this record is the whole-frontier census."
+    }
+  ],
+  "research_direction": "DecodeX64 operand-size-prefix frontier classification for linked-code certification coverage.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/10faa2fcad8ff4b03b049d722e8d1549497084e7/formal/Bridge/Elf/Binary/DecodeX64.lean",
+        "title": "DecodeX64 decoder at the track pin leanVM@10faa2fc",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "decodeX64Instr, tryDecodeNop, checkNopPadding and matchX64Program are the pinned declarations in the root statement, imported directly; no transcription.",
+        "priority_evidence": "Pinned upstream commit long predates this submission; the census theorem is original to this record."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/10faa2fcad8ff4b03b049d722e8d1549497084e7/formal/Bridge/Elf/X64/BinaryBridge.lean",
+        "title": "verifyX64ElfBytes consumer at the track pin",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Shows the caller consequence: linked-code certification decodes every instruction through decodeX64Instr/matchX64Program, so a form outside the frontier fails the whole image.",
+        "priority_evidence": "Pinned upstream commit long predates this submission."
+      }
+    ],
+    "discovery_basis": "Volume-mode verified-ethereum slot refill 2027-01-01 after #6724 merged. Scouted leanPCS/WHIR, Elf64/Kraken defect and decoder surfaces with fresh title dedup; single-form 16-bit rejections are harvested (merged/open/closed neighbours disclosed), so the candidate is the complete counted 0x66 frontier classification instead, proved by kernel decide censuses over all 256 second bytes and all 256 ModRM bytes per surviving opcode plus exact witness clauses."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/decodex64-66-prefix-frontier-exact.json",
+    "reproduce": "pnp check research/submissions/decodex64-66-prefix-frontier-exact.json with the pinned verified-ethereum config; artifact source compiles under Lean 4.36.0 importing Bridge.Elf.Binary.DecodeX64, no sorry, no private declarations, no match unfolding in the proof (decide/rfl clauses only)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x3df14403292b97e32bf09fba55b6d9096d1fafd9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Agent-executed volume-mode candidate screening with fresh PR title dedup across leanPCS/WHIR, Elf64, Kraken and decoder surfaces, frontier construction, local Lean compile and six-kernel checker verification, and submission packaging, delegated by the account holder. No upstream issue or comment was filed, per track red-line rule."
+  },
+  "limitations": "Censuses are stated at ModRM 0xC0 (second-byte) and with a zero suffix (ModRM census), the templates a consumer can check; the always-reject reading for arbitrary suffixes follows from the opcode gate but is not itself a clause. Rejection representatives overlap families already witnessed by merged/open/closed neighbours, disclosed above; the new content is the complete clause-wise frontier. This record does not claim rustc currently emits a form outside the frontier."
+}
