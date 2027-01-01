@@ -1,0 +1,75 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Agent-executed gap-first candidate screening with fresh multi-phrasing PR dedup (open, closed and merged) and closest-record reading, run-level composition proof by induction over stage widths, error-sum and product derivation, local Lean compile and six-kernel checker verification, and submission packaging, delegated by the account holder. No upstream issue or comment was filed, per track red-line rule.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x3df14403292b97e32bf09fba55b6d9096d1fafd9"
+  },
+  "claim": "At leanVM@10faa2fc, for every permutation and every list of stage widths, an accepted sequence of grind/sample stages in VerifierProgram.run reads exactly one fresh nonce scalar per stage, in order, consuming 24 proof bytes per stage and recording each nonce once in read.scalars, with roots and openings untouched. Each stage starts only when no ground challenge is waiting, checks powOk on lane 3 of its own absorbNonce permutation, and hands the next stage that permutation's sponge with the ground challenge squeezed away and the pending queue empty; the final sponge likewise has no waiting challenge and an empty queue. A grind or commitment read that starts while a ground challenge waits rejects, so the sample between two grinds is mandatory and one nonce scalar in the proof cannot serve two stages; for nonzero width the stage is exactly grindProofOfWork followed by a sample. The accepting lanes of a width-b stage are exactly the multiples of 2^b below 2^64, numbering 2^(64-b); over a whole sequence the accepting lane tuples number the product 2^(64k - sum of widths), while the single-stage-cheat error sum is at most k * 2^(64-m) when every stage grinds at least m bits. At the deployed queryGrindingBits = 17 over at most six WHIR levels, total grinding is 17k bits, the accepting tuples number 2^(47k), and the error sum is at most 6 * 2^47 lanes out of 2^64, a density of at most 6/131072. Consumer: Fiat-Shamir soundness accounting for multi-stage verifiers, where stage errors add by union bound and grinding work cannot be amortized across stages.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leanvm-multistage-grinding-error-sum.json",
+    "kind": "formal",
+    "reproduce": "pnp check research/submissions/leanvm-multistage-grinding-error-sum.json with the pinned verified-ethereum config; artifact source compiles under Lean 4.36.0 importing Spec.Verifier.Transcript and Spec.Verifier.Parameters, no sorry, no private declarations, no match in the root statement, six-kernel checker gate passed on the final artifact bytes."
+  },
+  "kind": "lemma",
+  "limitations": "The composition law is stated for grind/sample stage sequences over an arbitrary permutation in the Id model of run, which is the deployed deterministic reading; it does not bound the probability that a random permutation's lane 3 is uniform, it counts accepting lanes and tuples exactly and leaves the random-permutation step to the caller's model. Stage widths above 64 are covered by the run law but the counting clauses assume widths at most 64, as deployed (17). The error sum is the union-bound numerator over per-stage accepting lane counts, not a claim that stage events are independent; the product count is the accepting-tuple count, whose density reading needs the same uniformity step. No claim about query sampling soundness inside a stage.",
+  "novelty": "First run-level composition law for multi-stage grinding in the current Spec verifier with its error arithmetic: fresh 24-byte nonce per stage, mandatory sample barrier, per-stage sponge threading, accepting-tuple product 2^(64k - sum widths), single-stage-cheat error sum at most k * 2^(64-m), and the deployed 17-bit six-level bound 6 * 2^47. Fresh PR searches in MuncleUscles/verified-ethereum on 2027-01-02 (open, closed and merged): 'grinding composition' (open #2840 only), 'multi-stage grinding', 'grind composition error', 'cross-stage reuse', 'grinding error sum', 'powOk count', 'grinding bits error', 'grind soundness error', 'absorbNonce reuse', 'nonce reuse grind', 'union bound grinding', 'stage error sum verifier', 'fresh nonce each grind', 'each stage grind nonce consumed', 'multi level grinding error' all otherwise 0 hits. Closest records read in full and disclosed: merged #211 and #44 prove separator/normalize injectivity in the retired duplex model, with no run-level nonce consumption, no counting and no error sum; open #2840 proves two sequential grinds do not collapse to one width at the program/predicate level, with no sample barrier, no fresh-nonce consumption and no error arithmetic; closed #3034 states single-stage powOk density and restart budget, and closed #1817 a single-grind challenge/lane census, neither composing stages. This record is the multi-stage composition those neighbours do not state, under README Open Goal 4 (multi-stage duplex composition and grinding conformance), whose separator half #44/#211 already closed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/211",
+      "relationship": "Merged Goal 4 multi-stage duplex composition in the retired lane-carrier model: trace composition, splice counterexample, barrier normalization and stage-isolated injectivity via GoalT3 (disclosed). No current-Spec run law, nonce consumption, lane counting or error sum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/44",
+      "relationship": "Merged reserved-separator compositional injectivity for duplex stage boundaries, explicitly not claiming independent first-stage recovery (disclosed). Separator half of Goal 4; this record adds the grinding composition and error arithmetic."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/2840",
+      "relationship": "Open sequential-grinds non-composition: powOk add-split, grindProofOfWork injectivity, two positive grinds equal no single width (disclosed). Program/predicate level only; no sample barrier, fresh-nonce consumption, sponge threading or error sum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/3034",
+      "relationship": "Closed single-stage powOk density 2^-bits with memoryless restart budget (disclosed precedent for the per-stage count ingredient). It does not compose stages; this record's headline is the multi-stage run law plus product-versus-sum arithmetic."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1817",
+      "relationship": "Closed single-grind (ground challenge, PoW lane) product census in a transcribed model (disclosed). One grind, no stage sequence, no error sum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/3373",
+      "relationship": "Merged WHIR grind-query first-failure precedence for one query grind step (disclosed). Single stage inside whirLevels; no composition over a width list and no error arithmetic."
+    }
+  ],
+  "problem": "verified-ethereum",
+  "provenance": {
+    "discovery_basis": "Gap-first verified-ethereum slot refill 2027-01-02 after the EIP-8141 zero-hash candidate was killed at dedup (closed #247, merged #46). README Open Goal 4 names multi-stage duplex composition and grinding conformance; its separator half is merged (#44, #211 in the retired model), leaving the current-Spec grinding composition: whether stage work can be reused and how stage errors compose. Fresh multi-phrasing dedup found only open #2840 (program-level non-composition) and closed single-stage density/census precedents, none stating the run-level fresh-nonce law or the product-versus-error-sum arithmetic a soundness accountant spends.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "priority_evidence": "Pinned upstream commit predates this submission; the composition law, counting and theorem are original to this record.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/10faa2fcad8f/formal/Spec/Verifier/Transcript.lean",
+        "relationship": "VerifierProgram, grindProofOfWork, powOk, absorbNonce, squeeze, run and takeScalar are the pinned declarations in the root statement, imported directly; no transcription. File verified byte-identical (git blob 187f9760) between the pin and the warm Spec build used for the checker gate on 2027-01-02.",
+        "title": "Verifier transcript, duplex sponge and grind step at the track pin leanVM@10faa2fc"
+      },
+      {
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "priority_evidence": "Pinned upstream commit predates this submission.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/10faa2fcad8f/formal/Spec/Verifier/Parameters.lean",
+        "relationship": "queryGrindingBits = 17 is the deployed per-level grinding width used in the six-level WHIR instantiation; file verified byte-identical (git blob 38aa7128) between the pin and the warm build.",
+        "title": "WHIR parameters and queryGrindingBits at the track pin"
+      }
+    ]
+  },
+  "research_direction": "Multi-stage grinding composition in the leanVM verifier: fresh nonce per stage, mandatory sample barrier, stage error sums.",
+  "schema_version": 3,
+  "title": "Each leanVM grinding stage reads a fresh nonce and their errors add across stages (formal)"
+}
