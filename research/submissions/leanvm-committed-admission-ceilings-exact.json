@@ -1,0 +1,67 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Agent-executed volume-mode candidate screening with fresh PR title dedup (open+closed) and credited-ledger comparison, ceiling derivation with sharpness witnesses, local Lean compile and six-kernel checker verification, and submission packaging, delegated by the account holder. No upstream issue or comment was filed, per track red-line rule.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x3df14403292b97e32bf09fba55b6d9096d1fafd9"
+  },
+  "claim": "At leanVM@10faa2fc, the honest prover's whole-run budget gate committedSizeOf logSize kappa count <= maxCommitted = 2^30 (the test witness? applies in Spec/Prover/Columns.lean before prove runs) forces every coordinate of an admitted run below the naive window, once the floor terms are counted. For every bytecode log-size, memory log-size kappa and opcode count function admitted by the test: kappa <= 27 (memory at most 2^27 cells, half the 2^28 executor cap and below the announced-size window's 30), logSize <= 29, each non-KECCAK opcode table's height exponent log2Ceil (count op) <= 26 so XOR, MUL_NATIVE, SET_CONSTANT, DEREF and JUMP each occur at most 2^26 = 67,108,864 times, and the KECCAK height exponent max (log2Ceil (count .keccak)) 9 <= 23 so at most 2^23 = 8,388,608 KECCAK permutations are ever admitted; the size itself is at least the floor 50,760 (four memory columns, one bytecode column, unit heights at 15/15/8/15/14, and the KECCAK table's 99 per unit height at its 2^9 floor). The ceilings are sharp: admitted count vectors attain kappa = 27, logSize = 29, a non-KECCAK count of 2^26 (XOR, SET_CONSTANT and JUMP witnesses), and a KECCAK count of 2^23. One step past any ceiling is rejected for every choice of the remaining coordinates: kappa >= 28, logSize >= 30, any non-KECCAK count above 2^26, or a KECCAK count above 2^23 all give committedSizeOf > maxCommitted. Consumer: witness? returns none outside these ceilings, so no honest proof exists for a run past them however the other coordinates are chosen; capacity planning for aggregation nodes (children, blob rows, signatures per node) must fit inside kappa <= 27 and 8,388,608 KECCAK steps per admitted execution.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leanvm-committed-admission-ceilings-exact.json",
+    "kind": "formal",
+    "reproduce": "pnp check research/submissions/leanvm-committed-admission-ceilings-exact.json with the pinned verified-ethereum config; artifact source compiles under Lean 4.36.0 importing Spec.Prover.Witness and Spec.Prover.Columns, no sorry, no private declarations, six-kernel checker gate passed on the final artifact bytes."
+  },
+  "kind": "lemma",
+  "limitations": "Ceilings are necessary conditions from the size test alone, quantified over all count functions; sharpness witnesses are count vectors admitted by the size test, not executions realizing them, and joint attainability of several ceilings at once is not claimed (the total-step ceiling of step-capacity is strictly stronger jointly). No claim about buildLayout's separate window or about Rust prover allocations.",
+  "novelty": "First per-coordinate admission-ceiling characterization of committedSizeOf <= maxCommitted with floor terms counted and sharpness witnesses. Fresh PR title searches in MuncleUscles/verified-ethereum on 2027-01-01 (open+closed): 'committedSizeOf admission ceiling', 'maxCommitted kappa', 'keccak height 8388608', 'admission height ceilings', 'committedSizeOf floor' all 0 hits. Neighbours disclosed: step-capacity bounds total stepCount of an admitted witness (105,128,960), counter-capacity bounds per-cell counter hits, the KECCAK column-accounting record derives the 99 coefficient, and ve-committed-size-exact identifies committedSizeOf with Execution.committedSize and its floor; none states the per-coordinate ceilings kappa <= 27, logSize <= 29, non-KECCAK counts <= 2^26, KECCAK count <= 2^23, nor their sharpness or one-step-past rejection for all remaining coordinates.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/tree/research/research/submissions/step-capacity.json",
+      "relationship": "Merged total-step ceiling for admitted witnesses (disclosed). Different quantity: total steps, not per-coordinate ceilings or sharpness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/tree/research/research/submissions/leanvm-counter-capacity.json",
+      "relationship": "Merged per-cell counter capacity from admission (disclosed). No kappa/logSize/opcode-count ceilings."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/tree/research/research/submissions/leanvm-keccak-column-accounting-committed-frontier.json",
+      "relationship": "Merged derivation of the 99-per-height KECCAK coefficient (disclosed). This record spends that coefficient in the admission budget; it does not restate the column census."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/tree/research/research/submissions/ve-committed-size-exact.json",
+      "relationship": "Merged committedSizeOf = Execution.committedSize identification and floor (disclosed). No admission ceilings."
+    }
+  ],
+  "problem": "verified-ethereum",
+  "provenance": {
+    "discovery_basis": "Volume-mode verified-ethereum slot refill 2027-01-01 after PR #6751 was rejected. Scouted whole-system budget surfaces in Spec (WHIR ladder, node budget, layout census, SPHINCS layout and executor caps all already credited or openly competed); the admission test's per-coordinate ceilings with floor terms counted were not in the credited ledger or fresh title searches, and the equality cases (4*2^28 = 2^30, 8*2^27 = 2^30) make the floor terms decisive, giving kappa <= 27 and SET_CONSTANT <= 2^26 rather than the naive bounds.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "priority_evidence": "Pinned upstream commit long predates this submission; the ceilings, sharpness witnesses and theorem are original to this record.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/10faa2fcad8ff4b03b049d722e8d1549497084e7/formal/Spec/Prover/Witness.lean",
+        "relationship": "committedSizeOf and maxCommitted are the pinned declarations in the root statement, imported directly; no transcription. File verified byte-identical between the local checkout and the pin on 2027-01-01.",
+        "title": "committedSizeOf and maxCommitted at the track pin leanVM@10faa2fc"
+      },
+      {
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "priority_evidence": "Pinned upstream commit long predates this submission.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/10faa2fcad8ff4b03b049d722e8d1549497084e7/formal/Spec/Prover/Columns.lean",
+        "relationship": "Shows the caller consequence: witness? returns none unless committedSizeOf prog.logSize t.logMemorySize (opCount steps) <= maxCommitted, so the ceilings bound every execution the honest prover can prove. File verified byte-identical to the pin on 2027-01-01.",
+        "title": "witness? admission gate at the track pin"
+      }
+    ]
+  },
+  "research_direction": "Whole-run resource budgets of the leanVM honest prover: admission ceilings on memory, bytecode and per-opcode counts.",
+  "schema_version": 3,
+  "title": "leanVM committed-size admission ceilings: kappa <= 27, bytecode log <= 29, non-KECCAK opcodes <= 2^26, KECCAK <= 2^23, sharp (formal)"
+}
