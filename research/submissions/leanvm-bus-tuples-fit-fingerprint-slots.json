@@ -1,0 +1,79 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Agent-executed gap-first candidate screening with fresh multi-phrasing PR dedup (open, closed and merged), layout invariant proof by concrete census plus induction over busBlocks for arbitrary heights and rows, local Lean compile and six-kernel checker verification, and submission packaging, delegated by the account holder. No upstream issue or comment was filed, per track red-line rule.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x3df14403292b97e32bf09fba55b6d9096d1fafd9"
+  },
+  "claim": "At leanVM@10faa2fc, the six instruction tables have widths 15, 15, 8, 15, 14, 137, opcodes 0 to 5, global column bases 6, 21, 36, 44, 59, 73, and 5, 5, 3, 5, 6, 32 push tuples and as many pull tuples. Push and pull tuples pair up at equal length, every tuple has at most 15 coordinates, and every form in every tuple has monomials of at most two columns, all below its owner's width; every count column is below its owner's width. busBits = 4, so a four-coordinate slot point gives eqKernel exactly 16 weights. For every choice of six table log-heights and six row counts, busBlocks emits 56 push blocks, 56 pull blocks and one count block per count column, and every emitted block is owned by a table below 6, has at most 15 coordinates (so every zipIdx slot is below 16 and meets a real fingerprint weight, never the getD default 0 in blockForm or tableTabA), and carries only quadratic forms naming columns below the owner's width, which is the degree the table sumcheck's four coefficients and the bus fingerprint's sixteen slots silently assume. Consumer: verifyBusBalance and tablePhase soundness and completeness accounting, where a longer tuple would be weighted by zero past slot 15 and a cubic form would be truncated by the four-coefficient round polynomial.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leanvm-bus-tuples-fit-fingerprint-slots.json",
+    "kind": "formal",
+    "reproduce": "pnp check research/submissions/leanvm-bus-tuples-fit-fingerprint-slots.json with the pinned verified-ethereum config; artifact source compiles under Lean 4.36.0 importing Spec.Verifier.Layout, no sorry, no private declarations, no match in the root statement, six-kernel checker gate passed on the final artifact bytes."
+  },
+  "kind": "lemma",
+  "limitations": "This is the shape invariant the bus and table phases assume, not a soundness or completeness proof of either phase: it does not show the fingerprint separates distinct tuples, that padding rows balance, or that the honest prover's leaves match the verifier's decomposition. The count-block total is stated as the sum of the tables' countColumns lengths rather than a numeral, because countColumns filters column names by a string prefix the kernel does not reduce. Tuple lengths are bounded by 15, not classified per table beyond the push/pull counts.",
+  "novelty": "First statement that the pinned tables' bus tuples fit the sixteen eqKernel fingerprint slots with quadratic in-width forms, for busBlocks at arbitrary heights and rows. The shape became load-bearing at the live pin: the fingerprint weights changed from sixteen independent samples to eqKernel of a four-coordinate point and the table constraints moved onto a bus tuple, while Form's degree-at-most-two promise remained a docstring. Fresh PR searches on 2027-01-02: 'form degree tables', 'tables width flushes', 'padding row constraints', 'padding flush tuple', 'flushes push pull tuple lengths', 'quadratic form tables leanVM', 'bus tuple slots sixteen' and 'table forms degree two' all returned 0 hits; 'stackOffsets' returned open #1988 and #6305 and merged #4244 (placement order, not tuple shape); 'placementsOf' returned merged #573 (aligned stack partition of columns, not bus tuples or form degree). Closest records disclosed below prove leaf values, fingerprint collapse at a3 = 1, and column placement, none of which bounds tuple length, form degree, or form column indices for busBlocks. Closest older-pin records, found on a fresh 'busBlocks' title search immediately before submission and disclosed here: merged #938 (busBlocks flush census at leanVM@b813e679: 51 push, 51 pull, 45 count blocks, paired tuple lengths) and closed #4831 (tables flush bounds, no slot or column truncation, at leanVM@ce9d18fe, closed 2026-12-23 with only author comments and no merit verdict in the PR). Those pins had different tables (widths to 92, 51/51 blocks) and sixteen independent fingerprint samples; at the live pin leanVM@10faa2fc the tables changed (width 137, 56 push and 56 pull blocks) and the weights became eqKernel of a four-coordinate point, so the slot-fit statement is re-proved against the new layout and the new weight mechanism, not carried over. Open #2619 specifies flushesArith tuple values at the old pin, not tuple length, form degree, or slot fit.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/954",
+      "relationship": "Merged bus fingerprint leaves exact: state, memory, bytecode and table leaf values, sideLogs and blockOrder (disclosed). It computes leaf values for the tuples as given; it does not bound tuple length against the sixteen slots or form degree against the table sumcheck."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/573",
+      "relationship": "Merged placementsOf aligned non-aliasing stack partition for committed columns (disclosed). Column placement in the stack, not bus tuple coordinates or forms."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/812",
+      "relationship": "Merged accumulateSide overflow defect: an out-of-range owner or side drops the block form but still charges its padding term (disclosed). That is about owners outside the tables; this record proves busBlocks never emits such an owner and bounds every emitted block's coordinates and forms."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1988",
+      "relationship": "Open stacking-order conformance: prover blockOrder equals verifier stackOffsets placement order (disclosed). Block order in the leaf cube, not tuple shape."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/4831",
+      "relationship": "Closed older-pin (leanVM@ce9d18fe) tables flush bounds: tuple length at most 15, monomial length at most 2, in-width columns, busBlocks inheritance. Same shape root at a superseded pin with different tables and independent-sample weights; closed 2026-12-23, no merit verdict in PR comments. This record re-proves the invariant at leanVM@10faa2fc where widths, block counts and the eqKernel weight mechanism changed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/938",
+      "relationship": "Merged older-pin busBlocks flush census (51 push, 51 pull, 45 count blocks, paired lengths). Counts and pairing only, at superseded tables; this record adds form degree, in-width monomial columns, count-column width, and the sixteen-slot eqKernel fit at the live pin."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/2619",
+      "relationship": "Open flushesArith XOR/MUL bus tuple value specification at leanVM@b813e679. Tuple values, not length/degree/slot bounds."
+    }
+  ],
+  "problem": "verified-ethereum",
+  "provenance": {
+    "discovery_basis": "Gap-first verified-ethereum slot refill 2027-01-02 on the Spec.Prover/Spec.Verifier surface at leanVM@10faa2fc, after the aggregate-fuel candidate built at a stale pin. The December protocol changes at the live pin made the bus fingerprint weights eqKernel of a four-coordinate slot point (sixteen weights) and moved the table constraints onto a bus tuple; blockForm and tableTabA weight coordinate i by weights.getD i 0 and the table sumcheck sends four coefficients per round, so tuple length at most 15, form degree at most two, and form columns below the owner's width are silent-truncation assumptions stated only in docstrings. Fresh multi-phrasing dedup found no record bounding them; the closest merged work computes leaf values, column placements, and a fingerprint collapse locus.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "priority_evidence": "Pinned upstream commit predates this submission; the invariant, census and theorem are original to this record.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/10faa2fcad8f/formal/Spec/Verifier/Layout.lean",
+        "relationship": "tables, Table.width, Flushes, Form, busBlocks, globalColumnBases and busBits are the pinned declarations in the root statement, imported directly; no transcription.",
+        "title": "Verifier layout, instruction tables and bus blocks at the track pin leanVM@10faa2fc"
+      },
+      {
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "priority_evidence": "Pinned upstream commit predates this submission.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/10faa2fcad8f/formal/Spec/Verifier/Bus.lean",
+        "relationship": "verifyBusBalance samples the four-coordinate slot point and blockForm weights coordinate i by sideWeights.getD i 0, the truncation this invariant rules out; the table sumcheck in the same file sends four coefficients per round.",
+        "title": "Bus phase and table sumcheck at the track pin"
+      }
+    ]
+  },
+  "research_direction": "Bus fingerprint slot fit and table form degree in the leanVM verifier layout: no tuple coordinate or form monomial is silently truncated.",
+  "schema_version": 3,
+  "title": "Every leanVM bus tuple fits the sixteen fingerprint slots and every table form is quadratic (formal)"
+}
