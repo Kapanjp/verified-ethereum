@@ -1,0 +1,97 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Agent-executed candidate screening with fresh bare and multi-phrasing PR dedup (open, closed and merged) and closest-record reading, fuel-monotonicity proof through searchM, runFrom, prove and guestProve to the aggregate entry point, local Lean compile and six-kernel checker verification with a private-declaration export scan, and submission packaging, delegated by the account holder. No upstream issue or comment was filed, per track red-line rule.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x3df14403292b97e32bf09fba55b6d9096d1fafd9"
+  },
+  "claim": "At leanVM@1dc254984ed1, LeanVM.Aggregate.aggregate takes an explicit fuel, the number of nonces tried per proof of work, threaded through Guest.guestProve, Prover.prove and Prover.runScript into Prover.runFrom, whose only fuel use is the nonce search findNonceM/searchM at each grind instruction. For every choice of children, raw leanXMSS and leanSPHINCS signatures, blob matrix, requested output claims and rate exponent, if aggregate succeeds at fuel with some claims and proof then it succeeds at every larger fuel with exactly the same claims and proof, because the search returns the first passing nonce in its window and a larger window only appends later nonces, so no later challenge, message or opening changes. Either aggregation succeeds at no fuel with any claims and proof, or there is a least fuel F such that it succeeds exactly at the fuels at least F, always with that same claims and proof, and at no fuel below F with any claims and proof. Consumer: an aggregation caller retrying after provingFailed, or sizing fuel against the 2^25 nonces per proof of work the Security completeness statements fix; more fuel only helps, the proof bytes are stable once aggregation succeeds, and there is a least sufficient fuel to search for.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leanvm-aggregate-fuel-monotone-least-threshold.json",
+    "kind": "formal",
+    "reproduce": "pnp check research/submissions/leanvm-aggregate-fuel-monotone-least-threshold.json with the pinned verified-ethereum config; artifact source compiles under Lean 4.36.0 importing Spec.Aggregate only, no sorry, no private declarations, no match or if-let in the root statement, six-kernel checker gate passed on the final artifact bytes and the export scanned for private declarations."
+  },
+  "kind": "lemma",
+  "limitations": "The theorem is about the explicit fuel parameter at the aggregate entry point only: it does not prove aggregation ever succeeds, does not bound the least fuel F, and does not reprove honest-root completeness, which formal/LIMITATIONS.md records as unproved. The proof generalises the guest program before connecting aggregate to abstract forward/backward helpers, because kernel defeq between the equation form and the helpers' match form with the concrete program unfolds the guest execution; no match-defined upstream definition is unfolded in a way that leaks a private declaration, the failure that stopped own closed #6870. Search-level fuel monotonicity at old pins is disclosed in prior art; the new content is the whole-system same-output preservation at the new aggregate fuel entry point and its least-fuel threshold.",
+  "novelty": "First aggregate-level fuel result at the new pin: same claims and proof at every larger fuel, plus the least-fuel threshold dichotomy, at the supported top-level aggregate entry point that gained the explicit fuel parameter at leanVM@1dc254984ed1. Fresh PR searches in MuncleUscles/verified-ethereum on 2027-01-02, repeated immediately before submission, including bare single-topic searches: 'fuel', 'aggregate fuel', 'guestProve', 'least fuel', 'retry', 'monotonicity aggregate', 'proof bytes stable', 'aggregate monotonicity', 'searchM', 'findNonceM'. No aggregate-level fuel monotonicity or least-fuel threshold record found. Closest neighbours disclosed: open #2982 proves search-level least-nonce and sharp fuel boundary for searchM/findNonceM at an old pin, with no aggregate entry point and no same-output preservation through guestProve/prove/runScript/runFrom; merged #5458 characterises searchM completeness and minimal findNonceM at search level only; open #1335 proves the guestProve pipeline exact at an old pin with no fuel monotonicity; closed #1848, #4265 and #4031 are findNonceM least-hit results, the latter two at a pin where the fuel parameter had been removed, so the explicit aggregate fuel at this pin is new surface; own closed #6870 stopped at hosted verification on a private declaration from unfolding a pattern-matching definition, avoided here. Companion risk: a jury may weight the search-level monotonicity in #2982/#5458 against novelty, but neither states the aggregate same-output or threshold result.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/2982",
+      "relationship": "Open search-level grind nonce frontier: least passing nonce iff, sharp fuel boundary, window composition for searchM/findNonceM at an old pin (disclosed companion risk). No aggregate fuel entry point, no same claims/proof preservation through the guest prover, no least-fuel threshold for aggregation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/5458",
+      "relationship": "Merged Spec.Prover.Run nonceOf injectivity, searchM completeness and minimal findNonceM characterization (disclosed). Search level only; does not state aggregate same-output preservation or threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1335",
+      "relationship": "Open guestProve pipeline exact at an old pin: success is honest prove (disclosed). No fuel monotonicity or least-fuel threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1848",
+      "relationship": "Closed exact findNonceM least-hit search with sharp fuel frontier at search level (disclosed). No aggregate-level result."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/4265",
+      "relationship": "Closed findNonceM least nonce below hardcoded grindTries at a pin where the fuel parameter had been removed (disclosed). The explicit aggregate fuel at leanVM@1dc254984ed1 is new surface this record uses."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/4031",
+      "relationship": "Closed duplicate-genre findNonceM least nonce below grindTries (disclosed), same differentiator as #4265."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/6870",
+      "relationship": "Own closed multi-stage grinding composition, stopped before merit when hosted verification found a private declaration leaked from unfolding a pattern-matching upstream definition (disclosed). This record generalises the guest program, uses equation forms with aggregate's own match auxiliaries, and scans the export for private declarations."
+    }
+  ],
+  "problem": "verified-ethereum",
+  "provenance": {
+    "discovery_basis": "Verified-ethereum slot refill 2027-01-02. At leanVM@1dc254984ed1 aggregate gained an explicit fuel parameter threaded to the nonce search, while formal/LIMITATIONS.md records honest-root completeness as unproved and the Security completeness statements fix 2^25 nonces per proof of work with no upward-closure in fuel stated. A retrying aggregation caller therefore has no stated guarantee that more fuel preserves a successful proof or that a least sufficient fuel exists. Fresh bare and multi-phrasing dedup found only search-level fuel results at old pins, no aggregate-level record.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "priority_evidence": "Pinned upstream commit 1dc254984ed1ec6e8256bced8fe210871df777e2 predates this submission; the monotonicity and threshold theorem is original to this record.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/1dc254984ed1ec6e8256bced8fe210871df777e2/formal/Spec/Aggregate.lean",
+        "relationship": "aggregate and assemble are the pinned declarations in the root statement, imported directly via Spec.Aggregate; aggregate threads the explicit fuel into Guest.guestProve and publishes the assembled claims with the guest proof or provingFailed.",
+        "title": "The aggregation API and explicit fuel entry point at the track pin leanVM@1dc254984ed1"
+      },
+      {
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "priority_evidence": "Pinned upstream commit predates this submission.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/1dc254984ed1ec6e8256bced8fe210871df777e2/formal/Spec/Guest/Prover.lean",
+        "relationship": "guestProve runs the guest execution and on success calls Prover.prove with the same fuel; the proof lifts fuel monotonicity through this layer.",
+        "title": "The guest prover at the track pin"
+      },
+      {
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "priority_evidence": "Pinned upstream commit predates this submission.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/1dc254984ed1ec6e8256bced8fe210871df777e2/formal/Spec/Prover/Prove.lean",
+        "relationship": "prove checks the rate exponent and calls runScript with the fuel; the proof lifts monotonicity through this layer.",
+        "title": "The prover entry point at the track pin"
+      },
+      {
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "priority_evidence": "Pinned upstream commit predates this submission.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/1dc254984ed1ec6e8256bced8fe210871df777e2/formal/Spec/Prover/Run.lean",
+        "relationship": "runScript/runFrom use fuel only at grind instructions via findNonceM/searchM, which return the first passing nonce in the window; this is the mechanism the proof inducts over.",
+        "title": "The prover script runner and nonce search at the track pin"
+      }
+    ]
+  },
+  "research_direction": "Aggregation retry semantics for leanVM: fuel monotonicity, stable proof bytes, and least sufficient proof-of-work fuel at the aggregate entry point.",
+  "schema_version": 3,
+  "title": "More proof-of-work fuel never changes or loses a leanVM aggregate proof: retrying aggregation has a least-fuel threshold (formal)"
+}
